@@ -1,0 +1,16 @@
+site_name: Cost of delay
+
+theme:
+  name: material
+
+use_directory_urls: false
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [., libs]
+          options:
+            docstring_style: google
+            show_source: true

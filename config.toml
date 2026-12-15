@@ -1,0 +1,150 @@
+[input]
+    path_to_input = "input" #name of folder where input csv files are located
+    ac_types = 'ac_types'
+    pax_onboard_master = "pax_onboard_master"
+    pax_soft = "pax_soft"
+    pax_hard = "pax_hard"
+    crew = "crew"
+    strategic_crew = "crew_strategic"
+    strategic_fleet = "fleet_strategic"
+    maint_tact_at_gate = "maint_tact_at_gate"
+    maint_tact_taxi = "maint_tact_taxi"
+    maint_tact_enroute = "maint_tact_enroute"
+    maint_strategic_at_gate = "maint_strategic_at_gate"
+    maint_strategic_enroute = "maint_strategic_enroute"
+    maint_strategic_taxi = "maint_strategic_taxi"
+    fuel = "fuel"
+    apu_use = "fuel_apu_use"
+    delay_and_flight = "flight_data"
+    reference = false #set to true if there are reference values (from older reports), this is useful for testing: compares the calculated values vs refrence values
+
+[output]
+	path_to_output = "../results/"
+
+[parameters]
+    [parameters.fuel]
+        fuel_price_low = 0.7
+        fuel_price_base = 0.9
+        fuel_price_high = 1.1
+        co2_price_per_tonne = 64.76
+        co2_in_fuel = 3.16 #kg per kg of fuel
+
+    [parameters.at_gate]
+        [parameters.at_gate.primary]
+            ntwrk_propn = 0.1
+            ntwrk_propn2 = 1
+        [parameters.at_gate.rotational]
+            N_rot_low = 4
+            W_rot_low = 2
+            N_rot_base = 2
+            W_rot_base = "None"
+            N_rot_high = 1
+            W_rot_high = 1
+            #from rotational_function
+            rotational_reactionary_multiplier = 0.86
+            m = 0.018090826165503
+            c = 1.426496
+            narrowbody_cap = 240
+            widebody_cap = 300
+            W_base_split2 = 0.25
+
+            [parameters.at_gate.rotational.pax_soft]
+
+                #F33:F35
+                param_low = 0.277777777777778
+                param_base = 1
+                param_high = 1.11111111111111
+                k = 0.954721499256371
+                a = 3
+                b = 0.1
+                c = 0.9
+                k_prime = 0.0496750866242214
+                ntwrk_propn = 0.1
+                euro_scalar = 0.953399656923469
+                inflation_coeff = 1
+
+            [parameters.at_gate.rotational.pax_hard]
+
+                #AO35:AO37
+                power_low = 0.78460
+                power_base = 0.78460
+                power_high = 0.78460
+                constant_low = 0.00990
+                constant_base = 0.01628
+                constant_high = 0.01991
+
+                inflation_coeff_low = 1
+                inflation_coeff_base = 1
+                inflation_coeff_high = 1
+
+                inflation_value = 1
+
+        [parameters.at_gate.nonrotational]
+            ntwrk_propn = 0.1
+            gen_rot = 8
+
+#parameter_ranges are used to warn the user if the input is out of recommended bounds
+# allowed range values are in arrays [low,high] as numbers or empty []
+[parameter_ranges]
+    [parameter_ranges.fuel]
+        fuel_price_low = []
+        fuel_price_base = []
+        fuel_price_high = []
+        co2_price_per_tonne = []
+        co2_in_fuel = []
+
+    [parameter_ranges.at_gate]
+        [parameter_ranges.at_gate.primary]
+            ntwrk_propn = [0,1]
+            ntwrk_propn2 = [0,1]
+        [parameter_ranges.at_gate.rotational]
+            N_rot_low = [0,10]
+            W_rot_low = [0,10]
+            N_rot_base = [0,10]
+            W_rot_base = [0,10]
+            N_rot_high = [0,10]
+            W_rot_high = [0,10]
+            #from rotational_function
+            rotational_reactionary_multiplier = []
+            m = []
+            c = []
+            narrowbody_cap = [0,500]
+            widebody_cap = [0,500]
+            W_base_split2 = [0,1]
+
+            [parameter_ranges.at_gate.rotational.pax_soft]
+
+                #F33:F35
+                param_low = []
+                param_base = []
+                param_high = []
+                #logit function L33:L37
+                k = []
+                a = []
+                b = []
+                c = []
+                k_prime = []
+                ntwrk_propn = []
+                euro_scalar = []
+                inflation_coeff = []
+
+            [parameter_ranges.at_gate.rotational.pax_hard]
+
+                #AO35:AO37
+                power_low = []
+                power_base = []
+                power_high = []
+                constant_low = []
+                constant_base = []
+                constant_high = []
+
+                inflation_coeff_low = []
+                inflation_coeff_base = []
+                inflation_coeff_high = []
+
+                inflation_value = []
+
+        [parameter_ranges.at_gate.nonrotational]
+            ntwrk_propn = [0,1]
+            gen_rot = []
+

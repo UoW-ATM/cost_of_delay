@@ -1,0 +1,12 @@
+matplotlib==3.10.8
+matplotlib-inline==0.2.1
+numpy==2.4.4
+pandas==2.3.3
+pandocfilters==1.5.1
+parso==0.8.6
+pathspec==1.1.1
+tomli==2.2.1
+tomli_w==1.2.0
+tomlkit==0.14.0
+dash==3.3.0
+plotly==6.3.0
