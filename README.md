@@ -116,7 +116,7 @@ cost_of_delay/
 | `fuel_price_base` | 0.9 | Fuel price for base scenario (EUR/kg) |
 | `fuel_price_high` | 1.1 | Fuel price for high scenario (EUR/kg) |
 | `co2_price_per_tonne` | 64.76 | Price of emissions per tonne (EUR) |
-| `co2_in_fuel` | 3.15 | kg of CO2 per kg of fuel burned |
+| `co2_in_fuel` | 3.16 | kg of CO2 per kg of fuel burned |
 
 #### `[parameters.at_gate.primary]`
 
