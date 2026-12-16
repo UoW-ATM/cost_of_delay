@@ -4,3 +4,5 @@ mkdocs-macros-plugin
 pymdown-extensions
 mike
 mkdocs-panzoom-plugin
+mkdocstrings
+mkdocstrings-python
