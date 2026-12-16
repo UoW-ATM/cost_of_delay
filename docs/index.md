@@ -34,6 +34,7 @@ pip install -r requirements.txt
 ```
 
 
+
 ## Structure
 
 ### Folders
@@ -115,7 +116,7 @@ cost_of_delay/
 | `fuel_price_base` | 0.9 | Fuel price for base scenario (EUR/kg) |
 | `fuel_price_high` | 1.1 | Fuel price for high scenario (EUR/kg) |
 | `co2_price_per_tonne` | 64.76 | Price of emissions per tonne (EUR) |
-| `co2_in_fuel` | 3.15 | kg of CO2 per kg of fuel burned |
+| `co2_in_fuel` | 3.16 | kg of CO2 per kg of fuel burned |
 
 #### `[parameters.at_gate.primary]`
 
@@ -297,6 +298,11 @@ You can navigate between pages with the **Pages** dropdown at the top.
      for all aircraft.
    * Resulting CSVs are written into the configured output directory.
    * The status message below the button shows *Calculation complete.* when done.
+
+3. **Results page** — pick a **Scenario** (a CSV in the output folder) and an
+   **Aircraft type**; the chart updates automatically. The page classifies each
+   CSV as a tactical cost table, strategic cost table, or cost breakdown.
+
 
 3. **Results page** — pick a **Scenario** (a CSV in the output folder) and an
    **Aircraft type**; the chart updates automatically. The page classifies each
