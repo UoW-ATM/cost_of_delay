@@ -12,8 +12,9 @@ The code structure is based on the type of cost:
 
 - **Tactical**
 - **Strategic**
+- **Cost of ATFM delay at network level** 
 
-and then by cost elements and by phase of flight:
+and then by cost elements and by phase of flight (for tactical and strategic):
 
 - **Cost elements:** fuel, crew, fleet, maintenance, passenger (hard & soft)
 - **Phases:** at-gate / taxi / en-route / arrival management
@@ -45,6 +46,7 @@ cost_of_delay/
 ├── libs/             # folder with individual .py files, each file corresponds to a cost component
 ├── dashboard/        # folder for the dashboard
 ├── docs/             # folder with documentation
+├── ATFM_network_cost_of_delay/ #  folder with the data and script for calculation of ATFM delay costs (network wide), where Average_ATFM_delay_cost.py is main executable file
 ├── Config.toml       # file containing configuration parameters and various computational coefficients
 ├── Cost_of_delay.py  # the main executable file
 ├── logs.txt          # logging output
